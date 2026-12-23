@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Adiviná la canción</title>
+<meta name="claude:search" content="Juego musical por equipos para fiestas familiares: suena 1 segundo de una canción, después 2 y después 5, y el equipo que la adivina suma un punto. Quien dirige arma los equipos, ve la respuesta y lleva el puntaje. Afiche turquesa, amarillo y magenta con guirnalda de luces.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--t:#3cc9c0;--y:#ffd500;--m:#c90046;--k:#1d0b14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--t);color:var(--k);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.an{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;margin:0}h1{font-size:clamp(34px,8vw,50px)}h2{font-size:28px}p{margin:8px 0}
+button,.go,select,input,textarea{font:600 16px/1.3 "DM Sans",system-ui,sans-serif;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:10px;min-height:48px;padding:9px 14px;max-width:100%}
+button,.go{font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}textarea{width:100%;min-height:130px;font-weight:400}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:4px solid var(--m);outline-offset:2px}[hidden]{display:none!important}
+.dk{background:var(--k);color:#fff}.band{padding:22px max(5vw,16px)}.in{max-width:860px;margin:auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.f{flex:1 1 140px}label{font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.g{width:100%;height:44px;display:block}.top{padding-top:4px}nav{margin-top:12px}nav button{flex:1}nav [aria-pressed=true]{background:var(--k);color:#fff}
+#stage{background:var(--y);border:3px solid var(--k);border-radius:16px;padding:18px;margin-top:4px}#meta{font-weight:600}
+#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#steps button{min-height:92px;flex-direction:column;font:400 40px/1 Anton,Impact,sans-serif;border-width:3px}#steps small{font:600 14px/1.2 "DM Sans",sans-serif;margin-top:6px}#steps .cur{background:var(--m);color:#fff}
+#msg{font-weight:600;min-height:24px}#ans{font-size:clamp(26px,6vw,38px);margin:14px 0 12px}#vid{width:100%;max-width:356px;aspect-ratio:16/9;min-height:200px;margin:14px auto 0;background:var(--k);border-radius:8px;overflow:hidden}#vid iframe{width:100%;height:100%;display:block;border:0}
+#tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}#tb button{background:var(--y);min-height:60px;overflow-wrap:anywhere}</style>
+<svg class="g" viewBox="0 0 700 42" preserveAspectRatio="none"><path d="M0 6 Q100 34 200 6 Q300 34 400 6 Q500 34 600 6 Q700 34 800 6" fill="none" stroke="#1d0b14" stroke-width="2"/><ellipse cx="25" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="21.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="75" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="71.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="125" cy="34" rx="6" ry="9" fill="#00a5a8" stroke="#1d0b14" stroke-width="1.6"/><rect x="121.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="175" cy="28" rx="6" ry="9" fill="#ff7a00" stroke="#1d0b14" stroke-width="1.6"/><rect x="171.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="225" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="221.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="275" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="271.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="325" cy="34" rx="6" ry="9" fill="#00a5a8" stroke="#1d0b14" stroke-width="1.6"/><rect x="321.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="375" cy="28" rx="6" ry="9" fill="#ff7a00" stroke="#1d0b14" stroke-width="1.6"/><rect x="371.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="425" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="421.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="475" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="471.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="525" cy="34" rx="6" ry="9" fill="#00a5a8" stroke="#1d0b14" stroke-width="1.6"/><rect x="521.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="575" cy="28" rx="6" ry="9" fill="#ff7a00" stroke="#1d0b14" stroke-width="1.6"/><rect x="571.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="625" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="621.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="675" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="671.5" y="21" width="7" height="6" fill="#1d0b14"/></svg>
+<main>
+<section class="band top"><div class="in"><h1>Adiviná la canción</h1><nav class="row"><button id="vJ">Jugar</button><button id="vE">Equipos</button></nav></div></section>
+
+<div id="J"><section class="band" style="padding-top:0"><div class="in"><div id="stage">
+<div id="idle"><h2 id="it"></h2><p id="ip"></p><div class="row"><label for="cnt">Canciones</label><select id="cnt"><option>12</option><option selected>20</option><option>32</option><option>52</option></select><button id="start" class="dk f">Empezar</button></div></div>
+<div id="play"><div id="meta"></div><div id="steps"></div><div id="msg" aria-live="polite"></div>
+<div id="man" hidden><p>Acá la canción no puede sonar sola. Abrila en YouTube, dale play y pausala cuando pasen los segundos.</p><a class="go" id="lk" target="_blank" rel="noopener">Abrir en YouTube</a></div>
+<div id="ans" class="an"></div><div class="row"><button id="hid"></button><button id="skip">Cambiar canción</button></div>
+<div id="vw"><div id="vid"><div id="yt"></div></div></div></div></div></div></section>
+<section class="band" style="background:#fff" id="who"><div class="in"><h2 id="wt"></h2><div id="tb"></div><div class="row"><button id="none" class="f">Nadie adivinó</button><button id="full" class="f">Dejar sonar el tema</button><button id="next" class="dk f">Siguiente canción</button><button id="undo" class="f">Corregir</button></div></div></section>
+</div>
+<style>#sc div{display:grid;grid-template-columns:minmax(0,1fr) 48px 56px 48px;gap:8px;align-items:center;padding:8px 0;border-bottom:2px solid var(--k)}#sc .an{font-size:32px;text-align:center}#sc b{font-size:19px;overflow-wrap:anywhere}#sc small{display:block;font-size:14px;font-weight:400}#sc button{padding:0;font-size:22px}</style>
+<section class="band" id="S"><div class="in"><h2>Puntos</h2><div id="sc"></div><div class="row" style="margin-top:14px"><button id="end">Terminar partida</button><button id="endy" hidden class="dk">Sí, terminar</button><button id="endn" hidden>Seguir jugando</button></div></div></section>
+
+<style>#tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}#tm section{background:#fff;border:3px solid var(--k);border-radius:14px;padding:14px}#tm input{width:100%;font-size:19px;background:var(--y)}#tm ul,#fr{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}li{border:2px solid var(--k);border-radius:10px;background:#fff;display:flex;align-items:center;padding-left:12px;font-weight:600;min-height:44px}li button{border:0;min-height:44px;width:42px;padding:0;background:none;font-size:20px}#tm select{width:100%}details{margin-top:18px}summary{font-weight:800;cursor:pointer;min-height:44px;padding:9px 0}</style>
+<div id="E"><section class="band" style="padding-top:0"><div class="in">
+<div class="row"><label for="host">Dirige y no juega</label><select id="host" class="f"></select></div>
+<div class="row" style="margin-top:12px"><button id="mix" class="dk f">Repartir al azar y parejo</button><button id="addt">Agregar equipo</button><button id="clr">Vaciar equipos</button></div>
+<p id="emsg" aria-live="polite"></p><div id="tm"></div>
+<div id="fw"><h2>Sin equipo</h2><ul id="fr"></ul></div>
+<form id="nf" class="row"><label for="nn">Sumar a alguien</label><input id="nn" class="f" placeholder="Nombre" autocomplete="off" maxlength="30"><select id="nt" aria-label="Equipo"></select><button>Agregar</button></form>
+<details id="pd"><summary>Pegar la lista completa</summary><p>Un nombre por renglón. Si ponés la edad, por ejemplo «Ana (30 años)», se usa solo para repartir parejo. Reemplaza la lista actual.</p><textarea id="pt" aria-label="Lista de nombres"></textarea><button id="pb">Cargar lista</button></details>
+<p style="margin-top:18px"><label for="from">Cada tema suena desde</label></p><select id="from"><option value="h">La parte más conocida (más fácil)</option><option value="i">El comienzo del tema (más difícil)</option></select>
+</div></section></div>
+</main>
+<script>{
+const SONGS=[["eNLjdPI9zdE", "La vaca Lola", "La Granja de Zenón", "k", 0.0, 14],
+["AeKT1wPCawY", "El sapo Pepe", "La Granja de Zenón", "k", 0.0, 20],
+["1m8IyfG925Q", "Baby Shark (Tiburón bebé)", "Pinkfong", "k", 0.0, 20],
+["boXNDEiPX0M", "Manuelita la tortuga", "María Elena Walsh", "k", 0.3, 40],
+["rVjI9YRc4pE", "Libre soy (Frozen)", "Carmen Sarahí", "k", 0.0, 59],
+["XQaKFU3Fh_M", "La gallina Turuleca", "La Granja de Zenón", "k", 0.0, 16],
+["8tXb_uRe2IM", "Hola don Pepito, hola don José", "El Reino Infantil", "k", 0.0, 20],
+["nBANlLaki_Y", "Cuidado con la bomba Chita", "El Reino Infantil", "k", 0.0, 19],
+["N8NcQzMQN_U", "Feliz Navidad", "José Feliciano", "k", 0.6, 13],
+["yXQViqx6GMY", "All I want for Christmas is you", "Mariah Carey", "k", 0.0, 56],
+["hxgVn22M2GE", "Noche de paz", "Villancico", "k", 0.0, 25],
+["HefqDlURayo", "Campana sobre campana", "Villancico", "k", 0.0, 13],
+["cbgCFy8YR7E", "El burrito sabanero", "David Bisbal", "k", 0.0, 12],
+["8iUkmnLc1ec", "No me arrepiento de este amor", "Gilda", "c", 0.0, 20],
+["T624QmYSiIQ", "La pollera amarilla", "Gladys La Bomba Tucumana", "c", 0.0, 35],
+["FVJgWBMzqME", "El bombón (Bombón asesino)", "Los Palmeras", "c", 0.0, 12],
+["D1b0JHKMKYQ", "La ventanita", "Grupo Sombras", "c", 0.0, 30],
+["by4EHmvME1c", "Una cerveza", "Ráfaga", "c", 0.0, 12],
+["0elimz3-3jg", "Quién se ha tomado todo el vino", "La Mona Jiménez", "c", 0.0, 25],
+["nxXvOEPsE0s", "Cómo te voy a olvidar", "Los Ángeles Azules", "c", 0.0, 13],
+["gfPmhcIIi90", "Lo mejor del amor", "Rodrigo", "c", 0.0, 50],
+["EZaO0mgpy6I", "Soy cordobés", "Rodrigo", "c", 0.0, 55],
+["EAk-l1VHzBw", "La mano de Dios", "Rodrigo", "c", 0.0, 106],
+["mm_SwD5PYvY", "Fuiste", "Gilda", "c", 0.2, 34],
+["RKGbjJarMeA", "Bidi bidi bom bom", "Selena", "c", 0.0, 12],
+["qRHZJFAk3dI", "Violeta", "Alcides", "c", 0.0, 13],
+["g4oy5CB28Ds", "Meneaito", "Gaby", "c", 0.0, 13],
+["i4t1bGD-j9M", "Muchachos, ahora nos volvimos a ilusionar", "La Mosca", "r", 0.0, 43],
+["pjPA7CXutDw", "Matador", "Los Fabulosos Cadillacs", "r", 0.0, 21],
+["T_FkEw27XJ0", "De música ligera", "Soda Stereo", "r", 0.2, 53],
+["Btp4vN7xFzo", "La guitarra", "Los Auténticos Decadentes", "r", 0.0, 40],
+["WKM5jRAUgvU", "Un osito de peluche de Taiwán", "Los Auténticos Decadentes", "r", 0.0, 58],
+["Nb1VOQRs-Vs", "Color esperanza", "Diego Torres", "r", 0.0, 47],
+["4MULjbUhIz4", "Para no verte más", "La Mosca", "r", 0.0, 40],
+["LalPz4lIZYk", "Persiana americana", "Soda Stereo", "r", 0.4, 21],
+["kJQP7kiw5Fk", "Despacito", "Luis Fonsi y Daddy Yankee", "r", 0.0, 85],
+["dzsuE5ugxf4", "Waka waka (Esto es África)", "Shakira", "r", 0.2, 34],
+["-UV0QGLmYys", "La bicicleta", "Carlos Vives y Shakira", "r", 0.2, 136],
+["zWaymcVmJ-A", "Macarena", "Los del Río", "r", 0.0, 42],
+["GuZzuQvv7uc", "Torero", "Chayanne", "r", 0.0, 51],
+["-tJYN-eG1zk", "We will rock you", "Queen", "r", 4.7, 18],
+["Z9As8OJ165w", "La felicidad", "Palito Ortega", "o", 0.0, 24],
+["NeGN_cs9yfE", "Rosa, Rosa", "Sandro", "o", 0.6, 12],
+["eD1Mt4bwvnU", "Te quiero tanto", "Sergio Denis", "o", 0.0, 61],
+["Jo52uYiPiXU", "La vuelta del matador", "Cacho Castaña", "o", 0.0, 13],
+["1bn3NkMUjrU", "Ahora te puedes marchar", "Luis Miguel", "o", 0.5, 21],
+["cvCAKXZQXEE", "Zamba de mi esperanza", "Jorge Cafrune", "o", 0.7, 19],
+["hM8qB3l0Q7g", "Por una cabeza", "Carlos Gardel", "o", 0.0, 16],
+["7XRmbPJJTSY", "Un millón de amigos", "Roberto Carlos", "o", 0.0, 18],
+["CS9OO0S5w2k", "YMCA", "Village People", "o", 0.0, 44],
+["xFrGuyw1V8s", "Dancing Queen", "ABBA", "o", 1.5, 26],
+["uSQ1oqkZ6_w", "La balsa", "Los Gatos", "o", 0.2, 14]],SEED=[],SEC=[1,2,5],K='adivina-cancion-v1',$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>{const m=2**32-2**32%n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const mixA=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let s={nid:1,players:[],teams:[1,2,3,4].map(i=>({name:'Equipo '+i,pts:0})),host:0,from:'h',order:[],used:[],i:-1,step:0,res:null,hide:false,over:false,total:20};
+// players: {id,n,t} en orden de edad, de mayor a menor; t = equipo o -1
+const setList=l=>{s.players=l.map(n=>({id:s.nid++,n,t:-1}));s.host=0};
+try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.players)s={...s,...d}}catch(e){}
+if(!s.players.length&&SEED.length){setList(SEED);s.host=(s.players.find(p=>false)||s.players[0]).id}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+let view=s.i>=0?'J':'E',mode='wait',pl=null,ready=false,cued='',fresh=false,goal=0,acc=0,last=0,timer=0,msg='';
+const song=()=>SONGS[s.order[s.i]],from=x=>s.from==='h'?x[5]:x[4];
+
+/* Mezcla: en cada tanda de 4 hay una infantil o navideña, una de cumbia o cuarteto, una de rock o pop y un clásico. */
+function deck(){const g='kcro'.split('').map(c=>mixA(SONGS.map((x,i)=>i).filter(i=>SONGS[i][3]===c&&!s.used.includes(i)))),o=[];while(g.some(x=>x.length))for(const j of mixA([0,1,2,3]))if(g[j].length)o.push(g[j].pop());return o}
+function begin(n){if(SONGS.length-s.used.length<n)s.used=[];s.order=deck();s.total=n;s.i=0;s.step=0;s.res=null;s.over=false;s.teams.forEach(t=>t.pts=0);cue()}
+
+/* Reproductor */
+function cue(){stop();cued='';msg='';if(mode==='yt'&&ready&&s.i>=0&&!s.over){const x=song();pl.cueVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0];fresh=true}}
+function stop(){clearInterval(timer);timer=0;goal=0;if(ready&&pl.pauseVideo)try{pl.pauseVideo()}catch(e){}}
+function sound(sec){
+ if(mode!=='yt'||!ready)return;
+ clearInterval(timer);goal=sec;acc=0;last=performance.now();const x=song(),t0=last;let warned=false;
+ if(cued!==x[0]){pl.loadVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0]}else{if(!fresh)pl.seekTo(from(x),true);pl.playVideo()}
+ fresh=false;
+ if(!sec){say('Sonando el tema completo.');return}
+ say('Cargando…');
+ timer=setInterval(()=>{const n=performance.now();
+  if(pl.getPlayerState()===1){if(!acc)say('Sonando…');acc+=n-last}
+  last=n;
+  if(acc>=sec*1000){pl.pauseVideo();clearInterval(timer);timer=0;say(sec===5?'Última oportunidad: ¿alguien la sabe?':'¿Alguien la sabe?')}
+  else if(!acc&&!warned&&n-t0>5000){warned=true;say('Si no arranca, tocá el play dentro del video: se corta solo igual.')}
+ },20)}
+const say=t=>{msg=t;$('msg').textContent=t};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{ready=true;mode='yt';cue();draw()},onError:e=>{clearInterval(timer);if([2,5,100,101,150].includes(e.data))say('Este video no se puede reproducir. Tocá «Cambiar canción».');else{mode='man';draw()}}}})};
+{const c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=()=>{mode='man';draw()};document.head.append(c);setTimeout(()=>{if(mode==='wait'){mode='man';draw()}},9000)}
+
+/* Dibujo */
+const inTeam=t=>s.players.filter(p=>p.t===t&&p.id!==s.host),names=t=>inTeam(t).map(p=>esc(p.n)).join(', ');
+const teamOpt=()=>s.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
+function draw(){save();
+ $('vJ').setAttribute('aria-pressed',view==='J');$('vE').setAttribute('aria-pressed',view==='E');$('J').hidden=$('S').hidden=view!=='J';$('E').hidden=view!=='E';
+ const on=s.i>=0&&!s.over;$('idle').hidden=on;$('play').hidden=!on;$('who').hidden=!on;$('end').hidden=!on||!$('endy').hidden;
+ if(!on){const mx=Math.max(...s.teams.map(t=>t.pts)),w=s.teams.filter(t=>t.pts===mx);
+  $('it').textContent=!s.over?'¿Listos para jugar?':!mx?'Terminó sin puntos':w.length>1?'Empate: '+w.map(t=>t.name).join(' y '):'¡Ganó '+w[0].name+'!';
+  const h=s.players.find(p=>p.id===s.host),f=s.players.filter(p=>p.t<0&&p.id!==s.host).length;
+  $('ip').textContent=s.over?'Si empiezan otra partida, los puntos vuelven a cero y no se repiten canciones.':(h?h.n+' dirige. ':'Elegí quién dirige en Equipos. ')+(f?`Faltan ubicar ${f} personas en Equipos.`:'Subí el volumen y dale.');
+  $('start').textContent=s.over?'Jugar otra':'Empezar'}
+ else{const x=song(),d=s.res!==null;
+  $('meta').textContent=`Canción ${s.i+1} de ${s.total}`;
+  $('steps').innerHTML=SEC.map((n,i)=>`<button data-s="${i}" class="${!d&&i===Math.min(s.step,2)?'cur':''}" ${i>s.step?'disabled':''} aria-label="Reproducir ${n} segundo${n>1?'s':''}">${n}<small>${i<s.step?'repetir':n>1?'segundos':'segundo'}</small></button>`).join('');
+  $('msg').textContent=msg;$('man').hidden=mode!=='man';$('vw').hidden=mode==='man'||(s.hide&&!d);$('lk').href=`https://www.youtube.com/watch?v=${x[0]}&t=${Math.floor(from(x))}s`;
+  $('ans').textContent=s.hide&&!d?'Respuesta tapada':`${x[1]} – ${x[2]}`;$('hid').hidden=$('skip').hidden=d;$('hid').textContent=s.hide?'Ver la respuesta':'Tapar la respuesta';
+  $('wt').textContent=d?(s.res<0?'Nadie sumó en esta':`Punto para ${s.teams[s.res].name}`):'¿Quién adivinó?';
+  $('tb').hidden=$('none').hidden=d;$('full').hidden=!d||mode!=='yt';$('next').hidden=$('undo').hidden=!d;$('next').textContent=s.i+1>=s.total?'Ver el resultado':'Siguiente canción';
+  $('tb').innerHTML=s.teams.map((t,i)=>`<button data-t="${i}">${esc(t.name)}</button>`).join('')}
+ $('sc').innerHTML=s.teams.map((t,i)=>[t,i]).sort((a,b)=>b[0].pts-a[0].pts||a[1]-b[1]).map(([t,i])=>`<div><b>${esc(t.name)}<small>${names(i)||'Sin jugadores'}</small></b><button data-m="${i}" aria-label="Restar un punto a ${esc(t.name)}">−</button><span class="an">${t.pts}</span><button data-p="${i}" aria-label="Sumar un punto a ${esc(t.name)}">+</button></div>`).join('');
+ const free=s.players.filter(p=>p.t<0&&p.id!==s.host);
+ $('host').innerHTML='<option value="0">Elegí a alguien</option>'+[...s.players].sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}" ${p.id===s.host?'selected':''}>${esc(p.n)}</option>`).join('');
+ $('tm').innerHTML=s.teams.map((t,i)=>`<section><input id="tn${i}" data-n="${i}" value="${esc(t.name)}" maxlength="24" aria-label="Nombre del equipo ${i+1}"><ul>${inTeam(i).map(p=>`<li>${esc(p.n)}<button data-q="${p.id}" aria-label="Sacar a ${esc(p.n)} del equipo">×</button></li>`).join('')}</ul>${free.length?`<select data-a="${i}" aria-label="Sumar a ${esc(t.name)}"><option value="">Sumar a…</option>${free.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</select>`:''}${!inTeam(i).length&&s.teams.length>2&&s.i<0?`<button data-d="${i}" style="margin-top:10px">Quitar equipo</button>`:''}</section>`).join('');
+ $('fw').hidden=!free.length;$('fr').innerHTML=free.map(p=>`<li>${esc(p.n)}<button data-x="${p.id}" aria-label="Borrar a ${esc(p.n)} de la lista">×</button></li>`).join('');
+ const nt=$('nt').value;$('nt').innerHTML='<option value="-1">Sin equipo</option>'+teamOpt();if(nt&&+nt<s.teams.length)$('nt').value=nt;
+ $('addt').disabled=s.teams.length>=6;$('from').value=s.from}
+
+/* Acciones */
+const B=(id,f)=>$(id).onclick=f,D=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset)}),P=id=>s.players.find(p=>p.id===+id),em=t=>$('emsg').textContent=t;
+B('vJ',()=>{view='J';draw()});B('vE',()=>{stop();view='E';draw()});
+B('start',()=>{begin(+$('cnt').value);draw()});
+D('steps',d=>{const i=+d.s;if(!d.s)return;if(s.res===null)s.step=Math.max(s.step,Math.min(i+1,2));sound(SEC[i]);draw();if(mode==='man')say(`Van ${SEC[i]} segundo${SEC[i]>1?'s':''}.`)});
+const done=t=>{stop();s.res=t;if(t>=0)s.teams[t].pts++;msg='';s.used.includes(s.order[s.i])||s.used.push(s.order[s.i]);draw()};
+D('tb',d=>done(+d.t));B('none',()=>done(-1));B('full',()=>sound(0));
+B('undo',()=>{stop();if(s.res>=0)s.teams[s.res].pts=Math.max(0,s.teams[s.res].pts-1);s.res=null;draw()});
+B('next',()=>{if(s.i+1>=s.total||s.i+1>=s.order.length){stop();s.over=true}else{s.i++;s.step=0;s.res=null;cue()}draw();scrollTo(0,0)});
+B('skip',()=>{stop();const o=s.order,c=SONGS[o[s.i]][3];let j=o.findIndex((x,k)=>k>=s.total&&SONGS[x][3]===c);if(j<0)j=o.findIndex((x,k)=>k>=s.total);if(j<0)j=o.length-1>s.i?o.length-1:-1;if(j<0){say('No quedan canciones para cambiar.');return}[o[s.i],o[j]]=[o[j],o[s.i]];s.step=0;cue();draw()});
+B('hid',()=>{s.hide=!s.hide;draw()});
+const ask=v=>{$('endy').hidden=$('endn').hidden=!v;$('end').hidden=v};B('end',()=>ask(true));B('endn',()=>ask(false));B('endy',()=>{ask(false);stop();s.over=true;draw();scrollTo(0,0)});
+D('sc',d=>{if(d.p)s.teams[d.p].pts++;if(d.m)s.teams[d.m].pts=Math.max(0,s.teams[d.m].pts-1);draw()});
+$('host').onchange=e=>{const n=P(e.target.value),o=P(s.host);if(n){const t=n.t;n.t=-1;if(o&&o!==n)o.t=t}s.host=n?n.id:0;draw();em(n?n.n+' dirige.'+(o&&o!==n&&o.t>=0?` ${o.n} ocupa su lugar en ${s.teams[o.t].name}.`:''):'')};
+B('mix',()=>{const p=s.players.filter(p=>p.id!==s.host),n=s.teams.length;for(let i=0;i<p.length;i+=n){const o=mixA(s.teams.map((t,j)=>j));p.slice(i,i+n).forEach((q,k)=>q.t=o[k])}draw();em('Listo: repartidos al azar, con las edades mezcladas.')});
+B('clr',()=>{s.players.forEach(p=>p.t=-1);draw();em('')});
+B('addt',()=>{s.teams.push({name:'Equipo '+(s.teams.length+1),pts:0});draw()});
+$('tm').addEventListener('click',e=>{const d=e.target.dataset;if(d.q){P(d.q).t=-1;draw()}if(d.d){s.teams.splice(+d.d,1);s.players.forEach(p=>{if(p.t>+d.d)p.t--});draw()}});
+$('tm').addEventListener('change',e=>{const d=e.target.dataset;if(d.a&&e.target.value){P(e.target.value).t=+d.a;draw()}if(d.n){s.teams[d.n].name=e.target.value.trim()||'Equipo '+(+d.n+1);draw()}});
+D('fr',d=>{s.players=s.players.filter(p=>p.id!==+d.x);draw()});
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim();if(!n)return;s.players.push({id:s.nid++,n,t:+$('nt').value});$('nn').value='';draw();$('nn').focus()};
+B('pb',()=>{const l=$('pt').value.split('\n').map(x=>x.replace(/^[\s*•·\-\d.)]+/,'').trim()).filter(x=>x&&!/^(equipo\b|\(?promedio)/i.test(x)).map(x=>{const a=x.match(/(\d{1,3})/);return{n:x.split(/\s*[(,:–\-]|\s+\d/)[0].trim().slice(0,30),a:a?+a[1]:-1}}).filter(x=>x.n);
+ if(!l.length){em('No encontré nombres en la lista.');return}setList(l.sort((a,b)=>b.a-a.a).map(x=>x.n));$('pt').value='';$('pd').open=false;draw();em(`Cargué ${l.length} personas. Elegí quién dirige y repartí los equipos.`);scrollTo(0,0)});
+$('from').onchange=e=>{s.from=e.target.value;cue();draw()};
+draw()}</script></body></html>

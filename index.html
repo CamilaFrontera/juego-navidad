@@ -1,47 +1,58 @@
 <!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Adiviná la canción</title>
-<meta name="claude:search" content="Juego musical por equipos para fiestas familiares: suena 1 segundo de una canción, después 2 y después 5, y el equipo que la adivina suma un punto. Quien dirige arma los equipos, ve la respuesta y lleva el puntaje. Afiche turquesa, amarillo y magenta con guirnalda de luces.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;600;800&display=swap">
+<meta name="claude:search" content="Juego musical por equipos para fiestas familiares: suena 1 segundo de una canción, después 2 y después 5, y el equipo que la adivina suma un punto. Quien dirige arma los equipos, ve la respuesta y lleva el puntaje. Fondo navideño verde oscuro con ramas de pino, bolas rojas y doradas y luces desenfocadas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Berkshire+Swash&family=DM+Sans:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light;--t:#3cc9c0;--y:#ffd500;--m:#c90046;--k:#1d0b14}
+:root{color-scheme:light;--i:#fbf6ea;--k:#0b2a1c;--g:#f2c14e;--r:#b3121d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--t);color:var(--k);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.an{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;margin:0}h1{font-size:clamp(34px,8vw,50px)}h2{font-size:28px}p{margin:8px 0}
-button,.go,select,input,textarea{font:600 16px/1.3 "DM Sans",system-ui,sans-serif;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:10px;min-height:48px;padding:9px 14px;max-width:100%}
-button,.go{font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}textarea{width:100%;min-height:130px;font-weight:400}
-button:disabled{opacity:.4;cursor:default}:focus-visible{outline:4px solid var(--m);outline-offset:2px}[hidden]{display:none!important}
-.dk{background:var(--k);color:#fff}.band{padding:22px max(5vw,16px)}.in{max-width:860px;margin:auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.f{flex:1 1 140px}label{font-weight:600}
+body{margin:0;background:#06301e;color:var(--k);font:16px/1.4 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.jpg") center/cover}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(32px,7vw,44px);color:#fff;text-shadow:0 2px 6px #021a10}h2{font-size:25px}.an{font-family:Anton,Impact,sans-serif;line-height:1.12}p{margin:0}
+button,.go,select,input,textarea{font:600 16px/1.2 "DM Sans",system-ui,sans-serif;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:9px;min-height:44px;padding:6px 12px;max-width:100%}
+button,.go{font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}textarea{width:100%;height:170px;font-weight:400}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--g);outline-offset:2px;box-shadow:0 0 0 2px var(--k)}[hidden]{display:none!important}
+.dk{background:var(--r);border-color:var(--r);color:#fff}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>.f{flex:1 1 130px}label{font-weight:600}
+main{max-width:1180px;margin:auto;padding:12px 16px 24px}.pn{background:var(--i);border-radius:14px;padding:14px 16px}.col{display:grid;gap:12px;align-content:start}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:12px}nav button{min-width:120px;border-color:var(--g)}nav [aria-pressed=true]{background:var(--g)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>.g{width:100%;height:44px;display:block}.top{padding-top:4px}nav{margin-top:12px}nav button{flex:1}nav [aria-pressed=true]{background:var(--k);color:#fff}
-#stage{background:var(--y);border:3px solid var(--k);border-radius:16px;padding:18px;margin-top:4px}#meta{font-weight:600}
-#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#steps button{min-height:92px;flex-direction:column;font:400 40px/1 Anton,Impact,sans-serif;border-width:3px}#steps small{font:600 14px/1.2 "DM Sans",sans-serif;margin-top:6px}#steps .cur{background:var(--m);color:#fff}
-#msg{font-weight:600;min-height:24px}#ans{font-size:clamp(26px,6vw,38px);margin:14px 0 12px}#vid{width:100%;max-width:356px;aspect-ratio:16/9;min-height:200px;margin:14px auto 0;background:var(--k);border-radius:8px;overflow:hidden}#vid iframe{width:100%;height:100%;display:block;border:0}
-#tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}#tb button{background:var(--y);min-height:60px;overflow-wrap:anywhere}</style>
-<svg class="g" viewBox="0 0 700 42" preserveAspectRatio="none"><path d="M0 6 Q100 34 200 6 Q300 34 400 6 Q500 34 600 6 Q700 34 800 6" fill="none" stroke="#1d0b14" stroke-width="2"/><ellipse cx="25" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="21.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="75" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="71.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="125" cy="34" rx="6" ry="9" fill="#00a5a8" stroke="#1d0b14" stroke-width="1.6"/><rect x="121.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="175" cy="28" rx="6" ry="9" fill="#ff7a00" stroke="#1d0b14" stroke-width="1.6"/><rect x="171.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="225" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="221.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="275" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="271.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="325" cy="34" rx="6" ry="9" fill="#00a5a8" stroke="#1d0b14" stroke-width="1.6"/><rect x="321.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="375" cy="28" rx="6" ry="9" fill="#ff7a00" stroke="#1d0b14" stroke-width="1.6"/><rect x="371.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="425" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="421.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="475" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="471.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="525" cy="34" rx="6" ry="9" fill="#00a5a8" stroke="#1d0b14" stroke-width="1.6"/><rect x="521.5" y="21" width="7" height="6" fill="#1d0b14"/><ellipse cx="575" cy="28" rx="6" ry="9" fill="#ff7a00" stroke="#1d0b14" stroke-width="1.6"/><rect x="571.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="625" cy="28" rx="6" ry="9" fill="#e5004f" stroke="#1d0b14" stroke-width="1.6"/><rect x="621.5" y="15" width="7" height="6" fill="#1d0b14"/><ellipse cx="675" cy="34" rx="6" ry="9" fill="#ffd500" stroke="#1d0b14" stroke-width="1.6"/><rect x="671.5" y="21" width="7" height="6" fill="#1d0b14"/></svg>
+<style>#stage{background:rgba(3,27,17,.9);color:#fff;border:2px solid var(--g);border-radius:14px;padding:16px 18px}#meta{font-weight:600}
+#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}#steps button{min-height:92px;flex-direction:column;font:400 40px/1 Anton,Impact,sans-serif;background:var(--i)}#steps small{font:600 14px/1.2 "DM Sans",sans-serif;margin-top:6px}#steps .cur{background:var(--r);border-color:var(--g);color:#fff}
+#msg{font-weight:600;min-height:24px}#low{display:grid;gap:14px;margin-top:10px}#ans{font-size:clamp(25px,2.6vw,34px);margin-bottom:12px;overflow-wrap:break-word}#man p{margin-bottom:10px}#man{margin-bottom:14px}
+#vid{width:100%;max-width:356px;aspect-ratio:16/9;min-height:200px;margin:auto;background:#000;border-radius:8px;overflow:hidden}#vid iframe{width:100%;height:100%;display:block;border:0}
+#idle{display:grid;gap:16px;align-content:center}#it{font-size:clamp(32px,4vw,48px)}#ip{font-size:18px}#start{min-height:56px;font-size:20px}
+#tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 8px}#tb button{background:var(--g);min-height:48px;overflow-wrap:anywhere}
+#sc{display:grid;gap:8px;margin-top:10px}#sc div{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px;align-items:center;background:#fff;border-radius:9px;padding:6px 8px}#sc b{grid-column:1/-1;line-height:1.2;overflow-wrap:anywhere}#sc small{display:block;font-size:14px;font-weight:400}#sc .an{font-size:28px;text-align:center;color:var(--r)}#sc button{padding:0;min-height:40px;font-size:20px}
+#tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}#tm section{background:var(--i);border-radius:12px;padding:10px}#tm input{width:100%;border-color:var(--g);font-weight:800}#tm ul,#fr{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}#fr{margin-bottom:0}
+li{border-radius:8px;background:#fff;border:1px solid var(--k);display:flex;align-items:center;justify-content:space-between;padding-left:10px;font-weight:600}#tm li{width:100%}li button{border:0;min-height:36px;width:38px;padding:0;background:none;font-size:20px}#tm select{width:100%}
+#J,#E{display:grid;gap:12px}#emsg{color:#fff;font-weight:600;min-height:22px;text-shadow:0 1px 3px #021a10}summary{font-weight:800;cursor:pointer;min-height:40px;padding:8px 0}#pop{display:grid;gap:10px}
+@media(max-width:899px),(max-height:559px){#tm{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(min-width:900px) and (min-height:560px){
+ body{height:100dvh;overflow:hidden}main{height:100dvh;padding:8px 20px 14px;display:flex;flex-direction:column}header{margin-bottom:8px;min-height:52px}
+ #J,#E{flex:1;min-height:0;display:grid;gap:14px}#J{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#E{grid-template-columns:290px minmax(0,1fr)}
+ .col{min-height:0;overflow:auto;gap:10px}#stage{display:grid;min-height:0;overflow:auto}#play{display:flex;flex-direction:column}#steps{flex:1 1 92px;max-height:190px}#low{grid-template-columns:minmax(300px,356px) minmax(0,1fr);align-items:center}#low.solo{grid-template-columns:minmax(0,1fr)}
+ .pn{padding:10px 14px}#sc{grid-template-columns:repeat(2,minmax(0,1fr))}.many #tb,.many #sc{grid-template-columns:repeat(3,minmax(0,1fr))}#sc small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #E .pn{display:grid;gap:7px;align-content:start}#E .pn button,#E .pn select,#E .pn input{min-height:40px}#fw{display:block!important}#fw[hidden]{display:none!important}
+ #pop{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,90vw);background:#fff;border:3px solid var(--g);border-radius:14px;padding:18px;box-shadow:0 12px 50px #000a}
+}
+@media(min-width:900px) and (min-height:700px){.col{gap:14px}.pn{padding:16px 18px}#tb button{min-height:60px}#sc small{white-space:normal}#sc .an{font-size:34px}#E .pn{gap:12px}#vid{max-width:400px}}
+</style>
 <main>
-<section class="band top"><div class="in"><h1>Adiviná la canción</h1><nav class="row"><button id="vJ">Jugar</button><button id="vE">Equipos</button></nav></div></section>
-
-<div id="J"><section class="band" style="padding-top:0"><div class="in"><div id="stage">
+<header><h1>Adiviná la canción</h1><nav class="row"><button id="vJ">Jugar</button><button id="vE">Equipos</button></nav></header>
+<div id="J"><section id="stage">
 <div id="idle"><h2 id="it"></h2><p id="ip"></p><div class="row"><label for="cnt">Canciones</label><select id="cnt"><option>12</option><option selected>20</option><option>32</option><option>52</option></select><button id="start" class="dk f">Empezar</button></div></div>
-<div id="play"><div id="meta"></div><div id="steps"></div><div id="msg" aria-live="polite"></div><button id="go" hidden>Empezar igual</button>
-<div id="man" hidden><p>Acá la canción no puede sonar sola. Abrila en YouTube, dale play y pausala cuando pasen los segundos.</p><a class="go" id="lk" target="_blank" rel="noopener">Abrir en YouTube</a></div>
-<div id="ans" class="an"></div><div class="row"><button id="hid"></button><button id="skip">Cambiar canción</button></div>
-<div id="vw"><div id="vid"><div id="yt"></div></div></div></div></div></div></section>
-<section class="band" style="background:#fff" id="who"><div class="in"><h2 id="wt"></h2><div id="tb"></div><div class="row"><button id="none" class="f">Nadie adivinó</button><button id="full" class="f">Dejar sonar el tema</button><button id="next" class="dk f">Siguiente canción</button><button id="undo" class="f">Corregir</button></div></div></section>
-</div>
-<style>#sc div{display:grid;grid-template-columns:minmax(0,1fr) 48px 56px 48px;gap:8px;align-items:center;padding:8px 0;border-bottom:2px solid var(--k)}#sc .an{font-size:32px;text-align:center}#sc b{font-size:19px;overflow-wrap:anywhere}#sc small{display:block;font-size:14px;font-weight:400}#sc button{padding:0;font-size:22px}</style>
-<section class="band" id="S"><div class="in"><h2>Puntos</h2><div id="sc"></div><div class="row" style="margin-top:14px"><button id="end">Terminar partida</button><button id="endy" hidden class="dk">Sí, terminar</button><button id="endn" hidden>Seguir jugando</button></div></div></section>
-
-<style>#tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}#tm section{background:#fff;border:3px solid var(--k);border-radius:14px;padding:14px}#tm input{width:100%;font-size:19px;background:var(--y)}#tm ul,#fr{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}li{border:2px solid var(--k);border-radius:10px;background:#fff;display:flex;align-items:center;padding-left:12px;font-weight:600;min-height:44px}li button{border:0;min-height:44px;width:42px;padding:0;background:none;font-size:20px}#tm select{width:100%}details{margin-top:18px}summary{font-weight:800;cursor:pointer;min-height:44px;padding:9px 0}</style>
-<div id="E"><section class="band" style="padding-top:0"><div class="in">
-<div class="row"><label for="host">Dirige y no juega</label><select id="host" class="f"></select></div>
-<div class="row" style="margin-top:12px"><button id="mix" class="dk f">Repartir al azar y parejo</button><button id="addt">Agregar equipo</button><button id="clr">Vaciar equipos</button></div>
-<p id="emsg" aria-live="polite"></p><div id="tm"></div>
-<div id="fw"><h2>Sin equipo</h2><ul id="fr"></ul></div>
-<form id="nf" class="row"><label for="nn">Sumar a alguien</label><input id="nn" class="f" placeholder="Nombre" autocomplete="off" maxlength="30"><select id="nt" aria-label="Equipo"></select><button>Agregar</button></form>
-<details id="pd"><summary>Pegar la lista completa</summary><p>Un nombre por renglón. Si ponés la edad, por ejemplo «Ana (30 años)», se usa solo para repartir parejo. Reemplaza la lista actual.</p><textarea id="pt" aria-label="Lista de nombres"></textarea><button id="pb">Cargar lista</button></details>
-<p style="margin-top:18px"><label for="from">Cada tema suena desde</label></p><select id="from"><option value="h">La parte más conocida (más fácil)</option><option value="i">El comienzo del tema (más difícil)</option></select>
-</div></section></div>
+<div id="play"><div id="meta"></div><div id="steps"></div><div class="row"><div id="msg" aria-live="polite"></div><button id="go" hidden>Empezar igual</button></div>
+<div id="low"><div id="vw"><div id="vid"><div id="yt"></div></div></div>
+<div><div id="man" hidden><p>Acá la canción no puede sonar sola. Abrila en YouTube, dale play y pausala cuando pasen los segundos.</p><a class="go" id="lk" target="_blank" rel="noopener">Abrir en YouTube</a></div>
+<div id="ans" class="an"></div><div class="row"><button id="hid"></button><button id="skip">Cambiar canción</button></div></div></div></div></section>
+<div class="col"><section class="pn" id="who"><h2 id="wt"></h2><div id="tb"></div><div class="row"><button id="none" class="f">Nadie adivinó</button><button id="full" class="f">Dejar sonar</button><button id="undo" class="f">Corregir</button><button id="next" class="dk f">Siguiente canción</button></div></section>
+<section class="pn" id="S"><div class="row" style="justify-content:space-between"><h2>Puntos</h2><span class="row"><button id="end">Terminar partida</button><button id="endy" hidden class="dk">Sí, terminar</button><button id="endn" hidden>Seguir</button></span></div><div id="sc"></div></section></div></div>
+<div id="E"><section class="pn col">
+<label for="host">Dirige y no juega</label><select id="host"></select>
+<button id="mix" class="dk">Repartir al azar y parejo</button><div class="row"><button id="addt" class="f">Agregar equipo</button><button id="clr" class="f">Vaciar</button></div>
+<form id="nf" class="row"><label for="nn" style="width:100%">Sumar a alguien</label><input id="nn" style="flex:1 1 100%" placeholder="Nombre" autocomplete="off" maxlength="30"><select id="nt" class="f" aria-label="Equipo"></select><button>Agregar</button></form>
+<label for="from">Cada tema suena desde</label><select id="from"><option value="h">Parte conocida (fácil)</option><option value="i">El comienzo (difícil)</option></select>
+<details id="pd"><summary>Pegar la lista completa</summary><div id="pop"><p>Un nombre por renglón. Si ponés la edad, por ejemplo «Ana (30 años)», se usa solo para repartir parejo. Reemplaza la lista actual.</p><textarea id="pt" aria-label="Lista de nombres"></textarea><div class="row"><button id="pb" class="dk f">Cargar lista</button><button id="px" type="button">Cancelar</button></div></div></details></section>
+<div class="col"><p id="emsg" aria-live="polite"></p><div id="tm"></div><section id="fw" class="pn"><h2>Sin equipo</h2><ul id="fr"></ul></section></div></div>
 </main>
 <script>{
 const SONGS=[["eNLjdPI9zdE", "La vaca Lola", "La Granja de Zenón", "k", 0.0, 14],
@@ -144,7 +155,7 @@ window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'
 const inTeam=t=>s.players.filter(p=>p.t===t&&p.id!==s.host),names=t=>inTeam(t).map(p=>esc(p.n)).join(', ');
 const teamOpt=()=>s.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
 function draw(){save();
- $('vJ').setAttribute('aria-pressed',view==='J');$('vE').setAttribute('aria-pressed',view==='E');$('J').hidden=$('S').hidden=view!=='J';$('E').hidden=view!=='E';
+ $('vJ').setAttribute('aria-pressed',view==='J');$('vE').setAttribute('aria-pressed',view==='E');$('J').hidden=view!=='J';$('J').className=s.teams.length>4?'many':'';$('E').hidden=view!=='E';
  const on=s.i>=0&&!s.over;$('idle').hidden=on;$('play').hidden=!on;$('who').hidden=!on;$('end').hidden=!on||!$('endy').hidden;
  if(!on){const mx=Math.max(...s.teams.map(t=>t.pts)),w=s.teams.filter(t=>t.pts===mx);
   $('it').textContent=!s.over?'¿Listos para jugar?':!mx?'Terminó sin puntos':w.length>1?'Empate: '+w.map(t=>t.name).join(' y '):'¡Ganó '+w[0].name+'!';
@@ -154,7 +165,7 @@ function draw(){save();
  else{const x=song(),d=s.res!==null;
   $('meta').textContent=`Canción ${s.i+1} de ${s.total}`;
   $('steps').innerHTML=SEC.map((n,i)=>`<button data-s="${i}" class="${!d&&i===Math.min(s.step,2)?'cur':''}" ${i>s.step||prepping?'disabled':''} aria-label="Reproducir ${n} segundo${n>1?'s':''}">${n}<small>${i<s.step?'repetir':n>1?'segundos':'segundo'}</small></button>`).join('');
-  $('msg').textContent=msg;if(!prepping)$('go').hidden=true;$('man').hidden=mode!=='man';$('vw').hidden=mode==='man'||(s.hide&&!d);$('lk').href=`https://www.youtube.com/watch?v=${x[0]}&t=${Math.floor(from(x))}s`;
+  $('msg').textContent=msg;if(!prepping)$('go').hidden=true;$('man').hidden=mode!=='man';$('vw').hidden=mode==='man'||(s.hide&&!d);$('low').className=$('vw').hidden?'solo':'';$('lk').href=`https://www.youtube.com/watch?v=${x[0]}&t=${Math.floor(from(x))}s`;
   $('ans').textContent=s.hide&&!d?'Respuesta tapada':`${x[1]} – ${x[2]}`;$('hid').hidden=$('skip').hidden=d;$('hid').textContent=s.hide?'Ver la respuesta':'Tapar la respuesta';
   $('wt').textContent=d?(s.res<0?'Nadie sumó en esta':`Punto para ${s.teams[s.res].name}`):'¿Quién adivinó?';
   $('tb').hidden=$('none').hidden=d;$('full').hidden=!d||mode!=='yt';$('next').hidden=$('undo').hidden=!d;$('next').textContent=s.i+1>=s.total?'Ver el resultado':'Siguiente canción';
@@ -182,7 +193,7 @@ const ask=v=>{$('endy').hidden=$('endn').hidden=!v;$('end').hidden=v};B('end',()
 D('sc',d=>{if(d.p)s.teams[d.p].pts++;if(d.m)s.teams[d.m].pts=Math.max(0,s.teams[d.m].pts-1);draw()});
 $('host').onchange=e=>{const n=P(e.target.value),o=P(s.host);if(n){const t=n.t;n.t=-1;if(o&&o!==n)o.t=t}s.host=n?n.id:0;draw();em(n?n.n+' dirige.'+(o&&o!==n&&o.t>=0?` ${o.n} ocupa su lugar en ${s.teams[o.t].name}.`:''):'')};
 B('mix',()=>{const p=s.players.filter(p=>p.id!==s.host),n=s.teams.length;for(let i=0;i<p.length;i+=n){const o=mixA(s.teams.map((t,j)=>j));p.slice(i,i+n).forEach((q,k)=>q.t=o[k])}draw();em('Listo: repartidos al azar, con las edades mezcladas.')});
-B('clr',()=>{s.players.forEach(p=>p.t=-1);draw();em('')});
+B('px',()=>{$('pd').open=false});B('clr',()=>{s.players.forEach(p=>p.t=-1);draw();em('')});
 B('addt',()=>{s.teams.push({name:'Equipo '+(s.teams.length+1),pts:0});draw()});
 $('tm').addEventListener('click',e=>{const d=e.target.dataset;if(d.q){P(d.q).t=-1;draw()}if(d.d){s.teams.splice(+d.d,1);s.players.forEach(p=>{if(p.t>+d.d)p.t--});draw()}});
 $('tm').addEventListener('change',e=>{const d=e.target.dataset;if(d.a&&e.target.value){P(e.target.value).t=+d.a;draw()}if(d.n){s.teams[d.n].name=e.target.value.trim()||'Equipo '+(+d.n+1);draw()}});

@@ -23,7 +23,7 @@ button:disabled{opacity:.4;cursor:default}:focus-visible{outline:4px solid var(-
 
 <div id="J"><section class="band" style="padding-top:0"><div class="in"><div id="stage">
 <div id="idle"><h2 id="it"></h2><p id="ip"></p><div class="row"><label for="cnt">Canciones</label><select id="cnt"><option>12</option><option selected>20</option><option>32</option><option>52</option></select><button id="start" class="dk f">Empezar</button></div></div>
-<div id="play"><div id="meta"></div><div id="steps"></div><div id="msg" aria-live="polite"></div>
+<div id="play"><div id="meta"></div><div id="steps"></div><div id="msg" aria-live="polite"></div><button id="go" hidden>Empezar igual</button>
 <div id="man" hidden><p>Acá la canción no puede sonar sola. Abrila en YouTube, dale play y pausala cuando pasen los segundos.</p><a class="go" id="lk" target="_blank" rel="noopener">Abrir en YouTube</a></div>
 <div id="ans" class="an"></div><div class="row"><button id="hid"></button><button id="skip">Cambiar canción</button></div>
 <div id="vw"><div id="vid"><div id="yt"></div></div></div></div></div></div></section>
@@ -105,7 +105,7 @@ const setList=l=>{s.players=l.map(n=>({id:s.nid++,n,t:-1}));s.host=0};
 try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.players)s={...s,...d}}catch(e){}
 if(!s.players.length&&SEED.length){setList(SEED);s.host=(s.players.find(p=>false)||s.players[0]).id}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
-let view=s.i>=0?'J':'E',mode='wait',pl=null,ready=false,cued='',fresh=false,goal=0,acc=0,last=0,timer=0,msg='';
+let view=s.i>=0?'J':'E',mode='wait',pl=null,ready=false,cued='',prepping=false,goal=0,acc=0,last=0,timer=0,msg='';
 const song=()=>SONGS[s.order[s.i]],from=x=>s.from==='h'?x[5]:x[4];
 
 /* Mezcla: en cada tanda de 4 hay una infantil o navideña, una de cumbia o cuarteto, una de rock o pop y un clásico. */
@@ -113,13 +113,21 @@ function deck(){const g='kcro'.split('').map(c=>mixA(SONGS.map((x,i)=>i).filter(
 function begin(n){if(SONGS.length-s.used.length<n)s.used=[];s.order=deck();s.total=n;s.i=0;s.step=0;s.res=null;s.over=false;s.teams.forEach(t=>t.pts=0);cue()}
 
 /* Reproductor */
-function cue(){stop();cued='';msg='';if(mode==='yt'&&ready&&s.i>=0&&!s.over){const x=song();pl.cueVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0];fresh=true}}
-function stop(){clearInterval(timer);timer=0;goal=0;if(ready&&pl.pauseVideo)try{pl.pauseVideo()}catch(e){}}
+function cue(){stop();cued='';msg='';if(mode==='yt'&&ready&&s.i>=0&&!s.over){const x=song();pl.cueVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0];if(s.res===null)prep()}}
+/* Carga el tema en silencio y lo deja listo: si YouTube pasa un anuncio, pasa ahora y no durante el juego. */
+function prep(){
+ prepping=true;msg='Preparando el tema…';const f=from(song()),t0=performance.now();let slow=false;
+ pl.mute();pl.playVideo();
+ timer=setInterval(()=>{const t=pl.getCurrentTime();
+  if(pl.getPlayerState()===1&&t>f+.6&&t<f+20){clearInterval(timer);timer=0;pl.pauseVideo();prepping=false;msg='Listo. Tocá el 1.';draw()}
+  else if(!slow&&performance.now()-t0>4000){slow=true;msg='Si hay un anuncio, está pasando en silencio. Esperá o salteálo en el video.';draw();$('go').hidden=false}
+ },50)}
+function stop(){clearInterval(timer);timer=0;goal=0;prepping=false;if(ready&&pl.pauseVideo)try{pl.pauseVideo()}catch(e){}}
 function sound(sec){
  if(mode!=='yt'||!ready)return;
+ pl.unMute();
  clearInterval(timer);goal=sec;acc=0;last=performance.now();const x=song(),t0=last;let warned=false;
- if(cued!==x[0]){pl.loadVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0]}else{if(!fresh)pl.seekTo(from(x),true);pl.playVideo()}
- fresh=false;
+ if(cued!==x[0]){pl.loadVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0]}else{pl.seekTo(from(x),true);pl.playVideo()}
  if(!sec){say('Sonando el tema completo.');return}
  say('Cargando…');
  timer=setInterval(()=>{const n=performance.now();
@@ -129,7 +137,7 @@ function sound(sec){
   else if(!acc&&!warned&&n-t0>5000){warned=true;say('Si no arranca, tocá el play dentro del video: se corta solo igual.')}
  },20)}
 const say=t=>{msg=t;$('msg').textContent=t};
-window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{ready=true;mode='yt';cue();draw()},onError:e=>{clearInterval(timer);if([2,5,100,101,150].includes(e.data))say('Este video no se puede reproducir. Tocá «Cambiar canción».');else{mode='man';draw()}}}})};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{ready=true;mode='yt';cue();draw()},onError:e=>{clearInterval(timer);prepping=false;draw();if([2,5,100,101,150].includes(e.data))say('Este video no se puede reproducir. Tocá «Cambiar canción».');else{mode='man';draw()}}}})};
 {const c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=()=>{mode='man';draw()};document.head.append(c);setTimeout(()=>{if(mode==='wait'){mode='man';draw()}},9000)}
 
 /* Dibujo */
@@ -145,8 +153,8 @@ function draw(){save();
   $('start').textContent=s.over?'Jugar otra':'Empezar'}
  else{const x=song(),d=s.res!==null;
   $('meta').textContent=`Canción ${s.i+1} de ${s.total}`;
-  $('steps').innerHTML=SEC.map((n,i)=>`<button data-s="${i}" class="${!d&&i===Math.min(s.step,2)?'cur':''}" ${i>s.step?'disabled':''} aria-label="Reproducir ${n} segundo${n>1?'s':''}">${n}<small>${i<s.step?'repetir':n>1?'segundos':'segundo'}</small></button>`).join('');
-  $('msg').textContent=msg;$('man').hidden=mode!=='man';$('vw').hidden=mode==='man'||(s.hide&&!d);$('lk').href=`https://www.youtube.com/watch?v=${x[0]}&t=${Math.floor(from(x))}s`;
+  $('steps').innerHTML=SEC.map((n,i)=>`<button data-s="${i}" class="${!d&&i===Math.min(s.step,2)?'cur':''}" ${i>s.step||prepping?'disabled':''} aria-label="Reproducir ${n} segundo${n>1?'s':''}">${n}<small>${i<s.step?'repetir':n>1?'segundos':'segundo'}</small></button>`).join('');
+  $('msg').textContent=msg;if(!prepping)$('go').hidden=true;$('man').hidden=mode!=='man';$('vw').hidden=mode==='man'||(s.hide&&!d);$('lk').href=`https://www.youtube.com/watch?v=${x[0]}&t=${Math.floor(from(x))}s`;
   $('ans').textContent=s.hide&&!d?'Respuesta tapada':`${x[1]} – ${x[2]}`;$('hid').hidden=$('skip').hidden=d;$('hid').textContent=s.hide?'Ver la respuesta':'Tapar la respuesta';
   $('wt').textContent=d?(s.res<0?'Nadie sumó en esta':`Punto para ${s.teams[s.res].name}`):'¿Quién adivinó?';
   $('tb').hidden=$('none').hidden=d;$('full').hidden=!d||mode!=='yt';$('next').hidden=$('undo').hidden=!d;$('next').textContent=s.i+1>=s.total?'Ver el resultado':'Siguiente canción';
@@ -161,12 +169,12 @@ function draw(){save();
 
 /* Acciones */
 const B=(id,f)=>$(id).onclick=f,D=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset)}),P=id=>s.players.find(p=>p.id===+id),em=t=>$('emsg').textContent=t;
-B('vJ',()=>{view='J';draw()});B('vE',()=>{stop();view='E';draw()});
+B('go',()=>{stop();msg='';draw()});B('vJ',()=>{if(view!=='J'){view='J';if(s.res===null)cue()}draw()});B('vE',()=>{stop();view='E';draw()});
 B('start',()=>{begin(+$('cnt').value);draw()});
 D('steps',d=>{const i=+d.s;if(!d.s)return;if(s.res===null)s.step=Math.max(s.step,Math.min(i+1,2));sound(SEC[i]);draw();if(mode==='man')say(`Van ${SEC[i]} segundo${SEC[i]>1?'s':''}.`)});
 const done=t=>{stop();s.res=t;if(t>=0)s.teams[t].pts++;msg='';s.used.includes(s.order[s.i])||s.used.push(s.order[s.i]);draw()};
 D('tb',d=>done(+d.t));B('none',()=>done(-1));B('full',()=>sound(0));
-B('undo',()=>{stop();if(s.res>=0)s.teams[s.res].pts=Math.max(0,s.teams[s.res].pts-1);s.res=null;draw()});
+B('undo',()=>{stop();if(s.res>=0)s.teams[s.res].pts=Math.max(0,s.teams[s.res].pts-1);s.res=null;pl&&ready&&cue();draw()});
 B('next',()=>{if(s.i+1>=s.total||s.i+1>=s.order.length){stop();s.over=true}else{s.i++;s.step=0;s.res=null;cue()}draw();scrollTo(0,0)});
 B('skip',()=>{stop();const o=s.order,c=SONGS[o[s.i]][3];let j=o.findIndex((x,k)=>k>=s.total&&SONGS[x][3]===c);if(j<0)j=o.findIndex((x,k)=>k>=s.total);if(j<0)j=o.length-1>s.i?o.length-1:-1;if(j<0){say('No quedan canciones para cambiar.');return}[o[s.i],o[j]]=[o[j],o[s.i]];s.step=0;cue();draw()});
 B('hid',()=>{s.hide=!s.hide;draw()});

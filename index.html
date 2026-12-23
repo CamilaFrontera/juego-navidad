@@ -105,7 +105,7 @@ const setList=l=>{s.players=l.map(n=>({id:s.nid++,n,t:-1}));s.host=0};
 try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.players)s={...s,...d}}catch(e){}
 if(!s.players.length&&SEED.length){setList(SEED);s.host=(s.players.find(p=>false)||s.players[0]).id}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
-let view=s.i>=0?'J':'E',mode='wait',pl=null,ready=false,cued='',prepping=false,goal=0,acc=0,last=0,timer=0,msg='';
+let view=s.i>=0?'J':'E',mode='wait',pl=null,ready=false,cued='',prepping=false,tries=0,goal=0,acc=0,last=0,timer=0,msg='';
 const song=()=>SONGS[s.order[s.i]],from=x=>s.from==='h'?x[5]:x[4];
 
 /* Mezcla: en cada tanda de 4 hay una infantil o navideña, una de cumbia o cuarteto, una de rock o pop y un clásico. */
@@ -113,11 +113,11 @@ function deck(){const g='kcro'.split('').map(c=>mixA(SONGS.map((x,i)=>i).filter(
 function begin(n){if(SONGS.length-s.used.length<n)s.used=[];s.order=deck();s.total=n;s.i=0;s.step=0;s.res=null;s.over=false;s.teams.forEach(t=>t.pts=0);cue()}
 
 /* Reproductor */
-function cue(){stop();cued='';msg='';if(mode==='yt'&&ready&&s.i>=0&&!s.over){const x=song();pl.cueVideoById({videoId:x[0],startSeconds:from(x)});cued=x[0];if(s.res===null)prep()}}
+function cue(){stop();cued='';msg='';if(mode==='yt'&&ready&&s.i>=0&&!s.over){const x=song();cued=x[0];tries=0;if(s.res===null)prep();else pl.cueVideoById({videoId:x[0],startSeconds:from(x)})}}
 /* Carga el tema en silencio y lo deja listo: si YouTube pasa un anuncio, pasa ahora y no durante el juego. */
 function prep(){
  prepping=true;msg='Preparando el tema…';const f=from(song()),t0=performance.now();let slow=false;
- pl.mute();pl.playVideo();
+ pl.mute();pl.loadVideoById({videoId:song()[0],startSeconds:f});clearInterval(timer);
  timer=setInterval(()=>{const t=pl.getCurrentTime();
   if(pl.getPlayerState()===1&&t>f+.6&&t<f+20){clearInterval(timer);timer=0;pl.pauseVideo();prepping=false;msg='Listo. Tocá el 1.';draw()}
   else if(!slow&&performance.now()-t0>4000){slow=true;msg='Si hay un anuncio, está pasando en silencio. Esperá o salteálo en el video.';draw();$('go').hidden=false}
@@ -137,7 +137,7 @@ function sound(sec){
   else if(!acc&&!warned&&n-t0>5000){warned=true;say('Si no arranca, tocá el play dentro del video: se corta solo igual.')}
  },20)}
 const say=t=>{msg=t;$('msg').textContent=t};
-window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{ready=true;mode='yt';cue();draw()},onError:e=>{clearInterval(timer);prepping=false;draw();if([2,5,100,101,150].includes(e.data))say('Este video no se puede reproducir. Tocá «Cambiar canción».');else{mode='man';draw()}}}})};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{ready=true;mode='yt';cue();draw()},onError:e=>{clearInterval(timer);if(prepping&&tries<2){tries++;setTimeout(()=>{if(prepping)prep()},900);return}prepping=false;draw();if([2,5,100,101,150].includes(e.data))say('Este video no se puede reproducir. Tocá «Cambiar canción».');else{mode='man';draw()}}}})};
 {const c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=()=>{mode='man';draw()};document.head.append(c);setTimeout(()=>{if(mode==='wait'){mode='man';draw()}},9000)}
 
 /* Dibujo */

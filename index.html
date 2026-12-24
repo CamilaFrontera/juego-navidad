@@ -173,7 +173,19 @@ const SONGS=[[548619376, "No me arrepiento de este amor", "Gilda", "c", 1.05, ["
 [1, "DtMF", "Bad Bunny", "a", 0.0, ["TiebZllW8As"]],
 [2, "Despechá", "Rosalía", "a", 0.0, ["dN3y8kVNplA"]],
 [3, "Mil horas", "Los Abuelos de la Nada", "r", 0.0, ["g-_ye8uh7m4"]],
-[4, "Mujer amante", "Rata Blanca", "r", 0.0, ["TvMUuNsSZNw"]]],SEED=[],SEC=[1,2,5],K='adivina-cancion-v1',VER=2,$=i=>document.getElementById(i);
+[4, "Mujer amante", "Rata Blanca", "r", 0.0, ["TvMUuNsSZNw"]],
+[5, "Superestrella", "Aitana", "a", 0.0, ["ElvzE2cPclc"]],
+[6, "Blackout", "Emilia, Tini y Nicki Nicole", "a", 0.0, ["l0SnyXFAhIw"]],
+[7, "Baile inolvidable", "Bad Bunny", "a", 0.0, ["JseJETvMtHY"]],
+[8, "La villa", "Ryan Castro, Kapo y Gangsta", "a", 0.0, ["4ejzzT8_AE0"]],
+[1697564877, "Una foto", "Mesita, Nicki Nicole, Tiago PZK y Emilia", "a", 11.75, ["9C5JPrN5xQY"]],
+[1727424702, "Hola perdida", "Luck Ra y Khea", "a", 0.65, ["b6Zc4nUgxHk"]],
+[1761198544, "Amor de vago", "La T y la M", "a", 2.6, ["MDbwr3YtTZc"]],
+[1668892944, "Cupido", "Tini", "a", 0.75, ["BjmYyub5J8k"]],
+[1787022572, "Nuevayol", "Bad Bunny", "a", 3.85, ["WdSGEvDGZAo"]],
+[1814686150, "Tu jardín con enanitos", "Roze, Max Carra y Valen", "a", 7.3, ["ZsSi6FHxY8Q"]],
+[1768820351, "Uwaie", "Max Carra", "a", 20.2, ["mf1nC_Xnvts"]],
+[1773452221, "APT.", "Rosé y Bruno Mars", "a", 6.65, ["DiTd771WumE"]]],SEED=[],SEC=[1,2,5],K='adivina-cancion-v1',VER=2,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=n=>{const m=2**32-2**32%n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 const mixA=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
